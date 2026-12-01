@@ -36,6 +36,11 @@ jobs:
         with:
           gradle-version: '8.10'
 
+      - name: Corregir importación NeoForge
+        run: |
+          FILE=$(find project -name DiamondLiebe.java -type f | head -n 1)
+          sed -i 's/net.neoforged.neoforge.client.event.RegisterClientExtensionsEvent/net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent/' "$FILE"
+
       - name: Compilar proyecto
         run: gradle build
         working-directory: ${{ env.PROJECT_DIR }}
